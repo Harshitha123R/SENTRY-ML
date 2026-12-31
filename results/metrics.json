@@ -1,0 +1,68 @@
+{
+  "thresholds": {
+    "energy": -7.427652547010533,
+    "confidence": 0.9854433857001994,
+    "entropy": 0.0354017174309489,
+    "temperature": 1.0
+  },
+  "ece_id_test": 0.001994834152751907,
+  "comparison": {
+    "A: ordinary CNN": {
+      "accuracy": 0.9916,
+      "precision": 0.991592842039633,
+      "recall": 0.9915303146247139,
+      "f1": 0.991547009632406,
+      "id_coverage": 1.0,
+      "id_selective_risk": 0.0084,
+      "ood_accepted_rate": 1.0,
+      "mixed_coverage": 1.0,
+      "mixed_selective_risk": 0.5042
+    },
+    "Ablation: confidence threshold only": {
+      "accuracy": 0.9992670157068063,
+      "precision": 0.9992786134745728,
+      "recall": 0.9992486905952356,
+      "f1": 0.9992633242455085,
+      "id_coverage": 0.955,
+      "id_selective_risk": 0.0007329842931937172,
+      "ood_accepted_rate": 0.0563,
+      "mixed_coverage": 0.50565,
+      "mixed_selective_risk": 0.05636309700385642
+    },
+    "B: SENTRY": {
+      "accuracy": 0.9994688197174121,
+      "precision": 0.999490271472759,
+      "recall": 0.9994514209701005,
+      "f1": 0.9994706206513884,
+      "id_coverage": 0.9413,
+      "id_selective_risk": 0.0005311802825879103,
+      "ood_accepted_rate": 0.0068,
+      "mixed_coverage": 0.47405,
+      "mixed_selective_risk": 0.007699609745807404
+    }
+  },
+  "ood_detection": {
+    "msp": {
+      "auroc": 0.9865075099999999,
+      "aupr_ood": 0.9826962869387308,
+      "fpr_at_95tpr": 0.0434
+    },
+    "energy": {
+      "auroc": 0.99599468,
+      "aupr_ood": 0.9953641030087553,
+      "fpr_at_95tpr": 0.0058
+    }
+  },
+  "outcome_rates": {
+    "mnist_test": {
+      "ACCEPT": 0.9413,
+      "UNCERTAIN": 0.0127,
+      "REJECT": 0.046
+    },
+    "fashion_test": {
+      "ACCEPT": 0.0068,
+      "UNCERTAIN": 0.0001,
+      "REJECT": 0.9931
+    }
+  }
+}
