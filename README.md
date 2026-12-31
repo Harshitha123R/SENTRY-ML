@@ -1,50 +1,123 @@
 # PROJECT SENTRY
-**An Intelligent ML System That Knows When Not to Predict.**
+### An Intelligent ML System That Knows When Not to Predict.
 
-A CNN digit classifier with a decision layer that answers **ACCEPT**, **UNCERTAIN** or **REJECT**,
-and says why.
+PROJECT SENTRY is an intelligent machine learning system that goes beyond conventional classification by evaluating whether a prediction should be trusted.
 
-## Quick start
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m src.train        # downloads data, saves models/sentry_cnn.pt
-python -m src.evaluate     # fits thresholds, writes results/
-streamlit run app.py
-pytest -q
-```
-The zip release already contains a trained checkpoint and thresholds, so `streamlit run app.py`
-works straight away. A fresh git clone does not (they are git-ignored): train and evaluate first.
+It combines a Convolutional Neural Network (CNN) with confidence estimation, uncertainty quantification and Out-of-Distribution (OOD) detection to make one of three decisions:
 
-## Results (seed 42, 8 epochs, CPU)
-| | Ordinary CNN | Confidence threshold only | SENTRY |
-|---|---|---|---|
+- **ACCEPT** – The input appears familiar and the prediction is sufficiently reliable.
+- **UNCERTAIN** – The input may be familiar, but the prediction is not sufficiently reliable.
+- **REJECT** – The input appears significantly different from the training distribution.
+
+Instead of blindly producing predictions, SENTRY evaluates when it should refrain from making one.
+
+## Key Features
+
+- CNN-based handwritten digit classification.
+- Maximum Softmax Probability (MSP) for confidence estimation.
+- Predictive entropy for uncertainty quantification.
+- Energy-based Out-of-Distribution detection.
+- Validation-based decision threshold calibration.
+- Explainable ACCEPT / UNCERTAIN / REJECT decisions.
+- Interactive Streamlit dashboard.
+- Automated testing and evaluation.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Deep Learning | PyTorch |
+| Datasets | MNIST, Fashion-MNIST |
+| Data Processing | NumPy, Pandas |
+| Evaluation | Scikit-learn |
+| Visualization | Matplotlib, Seaborn |
+| Interface | Streamlit |
+| Testing | Pytest |
+
+## Project Workflow
+
+1. Train a CNN on the MNIST handwritten digit dataset.
+2. Calculate prediction confidence and predictive entropy.
+3. Calculate energy scores to identify unfamiliar inputs.
+4. Calibrate decision thresholds using MNIST validation data.
+5. Apply the decision engine to classify inputs as ACCEPT, UNCERTAIN or REJECT.
+6. Evaluate performance on MNIST and Fashion-MNIST.
+
+Fashion-MNIST is used as an initial OOD benchmark, not for training the digit classifier.
+
+## Experimental Results
+
+**Experimental setup:** Seed 42, 8 training epochs, CPU.
+
+### Classification and Selective Prediction
+
+| Metric | Ordinary CNN | Confidence-only | SENTRY |
+|---|---:|---:|---:|
 | Accuracy on accepted MNIST | 99.16% | 99.93% | 99.95% |
-| Macro F1 on accepted MNIST | 0.9915 | 0.9993 | 0.9995 |
+| Macro F1 | 0.9915 | 0.9993 | 0.9995 |
 | MNIST coverage | 100% | 95.50% | 94.13% |
-| Fashion-MNIST wrongly accepted | 100% | 5.63% | 0.68% |
-| Selective risk, mixed stream | 50.42% | 5.64% | 0.77% |
+| Fashion-MNIST accepted rate | 100% | 5.63% | 0.68% |
+| Mixed-stream selective risk | 50.42% | 5.64% | 0.77% |
 
-| OOD score | AUROC | AUPR | FPR@95TPR |
-|---|---|---|---|
+### OOD Detection Performance
+
+| OOD Score | AUROC | AUPR | OOD acceptance at 95% ID retention |
+|---|---:|---:|---:|
 | MSP | 0.9865 | 0.9827 | 4.34% |
 | Energy | 0.9960 | 0.9954 | 0.58% |
 
-Your numbers may differ slightly with other hardware or library versions.
+SENTRY achieved 99.95% accuracy on accepted MNIST samples while accepting only 0.68% of Fashion-MNIST samples.
 
-## Known limitations (read this)
-* Fashion-MNIST is an **initial** OOD benchmark. It differs from MNIST in obvious ways (filled
-  shapes, textures), so these results do not show that SENTRY detects every unfamiliar input.
-* In a manual probe, a **solid black square on white was ACCEPTED as "0"**. Blank, random-noise
-  and "X" images were rejected.
-* About 5.9% of genuine MNIST test digits are not accepted. That is the price of caution.
-* Phone photos and unusual handwriting differ from MNIST and may be rejected.
-* Softmax confidence is not a guaranteed probability of correctness.
-* The mixed-stream risk depends on the 50/50 ID to OOD mix used here.
+These results demonstrate the potential of combining prediction reliability with OOD detection.
 
-## Layout
-`src/` pipeline, `app.py` UI, `tests/`, `notebooks/` Colab walkthrough, `docs/` design and method.
+Results may vary slightly across hardware and library versions.
 
-## Next steps
-Harder OOD sets (EMNIST letters, KMNIST, noise, shapes), temperature scaling, deep ensembles or
-MC dropout, a Mahalanobis or kNN feature-space detector, and data augmentation.
+## Known Limitations
+
+- Fashion-MNIST is an initial OOD benchmark. It does not represent every possible unfamiliar input.
+- A solid black square on a white background was accepted as the digit 0 during manual testing.
+- Approximately 5.87% of genuine MNIST test inputs were not accepted.
+- Phone photographs and unusual handwriting may differ significantly from the training distribution.
+- Softmax confidence is not a guarantee of prediction correctness.
+- Mixed-stream selective risk depends on the 50/50 in-distribution and OOD evaluation mixture.
+
+SENTRY is an experimental selective prediction system, not a guarantee that all unfamiliar inputs will be detected.
+
+## Project Structure
+
+```text
+PROJECT-SENTRY/
+├── app.py
+├── requirements.txt
+├── README.md
+├── src/
+│   ├── config.py
+│   ├── dataset.py
+│   ├── model.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── uncertainty.py
+│   ├── ood_detection.py
+│   ├── decision_engine.py
+│   └── utils.py
+├── tests/
+├── notebooks/
+├── models/
+├── results/
+└── docs/
+```
+
+## Future Improvements
+
+- Evaluation on more challenging OOD datasets such as EMNIST and KMNIST.
+- Temperature scaling for improved calibration.
+- Deep ensembles and Monte Carlo Dropout.
+- Feature-space OOD detection using Mahalanobis distance or kNN.
+- Data augmentation for improved robustness.
+
+## Author
+
+Developed as an independent Machine Learning project.
+
+**PROJECT SENTRY – Because a reliable AI system should know when not to predict.**
