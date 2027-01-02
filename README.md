@@ -121,3 +121,31 @@ PROJECT-SENTRY/
 Developed as an independent Machine Learning project.
 
 **PROJECT SENTRY – Because a reliable AI system should know when not to predict.**
+
+## 🔍 How SENTRY Works
+
+SENTRY is an intelligent machine learning system designed to recognize when a prediction should not be trusted.
+
+Unlike traditional classifiers that always produce a prediction, SENTRY evaluates the reliability of its predictions before making a decision.
+
+### Decision Pipeline
+
+1. **Input:** The user provides an image of a handwritten digit.
+2. **Classification:** A CNN model predicts the digit.
+3. **Uncertainty Estimation:** SENTRY evaluates prediction confidence and entropy.
+4. **Out-of-Distribution Detection:** Energy-based detection checks whether the input resembles the training data.
+5. **Final Decision:** SENTRY assigns one of three outcomes:
+
+| Decision | Meaning |
+|---|---|
+| ACCEPT | The prediction is reliable. |
+| UNCERTAIN | The prediction needs caution. |
+| REJECT | The input is unfamiliar or unreliable. |
+
+### Why SENTRY?
+
+Traditional machine learning models can make confident predictions even when they encounter unfamiliar inputs.
+
+SENTRY addresses this limitation by introducing a decision layer that evaluates whether a prediction should be trusted.
+
+**Core Idea:** A good AI system should know not only how to predict, but also when not to predict.
